@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#04090e" />
+<link rel="icon" href="data:," />
+<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA0MDkwZSIsImRlc2NyaXB0aW9uIjoiSXJvbiBNYW4tc3R5bGUgdm9pY2UgYXNzaXN0YW50IGZvciBNYWMgYW5kIGlQaG9uZSDigJQgd29ya3Mgb2ZmbGluZSBmb3IgbG9jYWwgY29tbWFuZHMuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W10sIm5hbWUiOiJWb2ljZSBKYXJ2aXMiLCJzaG9ydF9uYW1lIjoiSmFydmlzIiwidGhlbWVfY29sb3IiOiIjMDQwOTBlIn0=" />
+<title>Voice Jarvis — Mac &amp; iPhone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#e9f1f3;
+    --bg2:#dcebee;
+    --panel:#ffffff;
+    --panel2:#f2f7f8;
+    --ink:#0b2230;
+    --ink-dim:#47626f;
+    --line:#c3d6dc;
+    --core:#0899c4;
+    --core-bright:#06b6d4;
+    --core-soft:rgba(8,153,196,.14);
+    --gold:#b8860b;
+    --gold-ink:#7a5a05;
+    --danger:#c0392b;
+    --user-bubble:#0b6e8f;
+    --user-ink:#ffffff;
+    --jarvis-bubble:#eef6f8;
+    --shadow:0 10px 30px rgba(8,60,80,.12);
+    --glow:0 0 34px rgba(8,153,196,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#04090e;
+      --bg2:#07131c;
+      --panel:#0a1824;
+      --panel2:#0d1f2e;
+      --ink:#dff6ff;
+      --ink-dim:#8fb4c4;
+      --line:#1c3a4c;
+      --core:#37dcff;
+      --core-bright:#7df0ff;
+      --core-soft:rgba(55,220,255,.12);
+      --gold:#f0c35c;
+      --gold-ink:#f0c35c;
+      --danger:#ff7a6b;
+      --user-bubble:#0e5f7d;
+      --user-ink:#eafaff;
+      --jarvis-bubble:#0d2233;
+      --shadow:0 14px 40px rgba(0,0,0,.55);
+      --glow:0 0 44px rgba(55,220,255,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Rajdhani",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1100px 600px at 50% -10%, var(--core-soft), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--ink);
+    min-height:100vh;
+    min-height:100dvh;
+    font-size:17px;
+    line-height:1.45;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button,[role="button"],select,input{font-family:inherit}
+  button{min-height:44px}
+  a{color:var(--core)}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(40px,env(safe-area-inset-bottom))}
+  .device-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+  .device-pill b{color:var(--core)}
+  .net-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+  .net-pill .cdot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 8px #2ecc71}
+  .net-pill.offline{border-color:var(--gold);color:var(--gold-ink)}
+  .net-pill.offline .cdot{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  .offline-banner{display:none;margin-top:14px;border:1px solid var(--gold);background:var(--panel);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .offline-banner.on{display:block}
+  .offline-banner b{color:var(--gold-ink)}
+  .offline-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+  @media (max-width:640px){.offline-cols{grid-template-columns:1fr}}
+  .offline-cols h3{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:"Orbitron",monospace}
+  .offline-cols ul{margin:0;padding-left:18px}.offline-cols li{margin-bottom:5px;font-weight:500}
+  .device-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.device-grid{grid-template-columns:1fr}}
+  .device-box{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px}
+  .device-box h3{margin:0 0 8px;font-family:"Orbitron",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--core)}
+  .device-box ol{margin:0;padding-left:18px}
+  .device-box li{margin-bottom:7px;font-weight:500;font-size:15.5px}
+  .device-box li:last-child{margin-bottom:0}
+  @media (max-width:520px){
+    .wrap{padding:12px 12px 28px}
+    .card{padding:16px}
+    .brand-name{font-size:16px}
+    .brand-sub{font-size:11px}
+    .topbar{padding:10px 12px}
+    .reactor{width:240px;height:240px}
+    .core-btn{inset:66px}
+    .convo-card{min-height:420px}
+    .log{max-height:52vh;min-height:220px}
+    .msg{max-width:92%}
+    .controls .btn{flex:1 1 calc(50% - 6px);justify-content:center}
+    .input-row{position:sticky;bottom:0;background:var(--panel);padding-bottom:2px}
+  }
+
+  /* ---------- top status strip ---------- */
+  .topbar{
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    border:1px solid var(--line);background:var(--panel);border-radius:14px;
+    padding:10px 16px;box-shadow:var(--shadow);
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-dot{width:14px;height:14px;border-radius:50%;background:var(--core);box-shadow:var(--glow);flex:none}
+  .brand-name{font-family:"Orbitron",monospace;font-weight:900;letter-spacing:.22em;font-size:18px}
+  .brand-sub{color:var(--ink-dim);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .top-stats{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-weight:600}
+  .stat b{font-family:"Orbitron",monospace;font-weight:700;color:var(--core);letter-spacing:.06em}
+  .status-pill{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;background:var(--panel2);font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;font-size:13px;
+  }
+  .status-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--ink-dim)}
+  .status-pill.listening .dot{background:#2ecc71;box-shadow:0 0 10px #2ecc71}
+  .status-pill.speaking .dot{background:var(--core);box-shadow:var(--glow)}
+  .status-pill.thinking .dot{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:400px 1fr;gap:18px;margin-top:18px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:20px;
+  }
+  .card h2{
+    font-family:"Orbitron",monospace;font-size:13px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--ink-dim);margin:0 0 14px;font-weight:700;
+  }
+
+  /* ---------- reactor ---------- */
+  .reactor-zone{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .reactor{
+    position:relative;width:280px;height:280px;max-width:78vw;aspect-ratio:1;margin:6px auto 4px;
+  }
+  .reactor canvas{position:absolute;inset:0;width:100%;height:100%}
+  .ring{position:absolute;border-radius:50%;pointer-events:none}
+  .ring-outer{
+    inset:6px;border:2px dashed var(--core);opacity:.55;
+    animation:spin 40s linear infinite;
+  }
+  .ring-mid{
+    inset:30px;border:10px solid transparent;
+    border-top-color:var(--core);border-bottom-color:var(--core);opacity:.7;
+    animation:spinRev 18s linear infinite;
+  }
+  .ring-ticks{
+    inset:52px;border:2px solid var(--line);
+    background:
+      repeating-conic-gradient(from 0deg, var(--core) 0deg 2deg, transparent 2deg 15deg);
+    -webkit-mask:radial-gradient(circle, transparent 58%, #000 59%, #000 72%, transparent 73%);
+            mask:radial-gradient(circle, transparent 58%, #000 59%, #000 72%, transparent 73%);
+    opacity:.5;animation:spin 60s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinRev{to{transform:rotate(-360deg)}}
+  .core-btn{
+    position:absolute;inset:78px;border-radius:50%;border:2px solid var(--core);
+    background:radial-gradient(circle at 50% 42%, var(--core-bright), var(--core) 55%, rgba(0,0,0,.18) 130%);
+    color:#04222e;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    box-shadow:var(--glow), inset 0 0 26px rgba(255,255,255,.45);
+    transition:transform .15s ease, box-shadow .2s ease;
+    padding:10px;
+  }
+  @media (prefers-color-scheme: dark){.core-btn{color:#032630}}
+  .core-btn:hover{transform:scale(1.03)}
+  .core-btn:active{transform:scale(.98)}
+  .core-btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  .core-btn .mic-icon{width:34px;height:34px}
+  .core-btn .core-label{font-family:"Orbitron",monospace;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  body.is-listening .core-btn{animation:pulse 1.4s ease-in-out infinite}
+  body.is-speaking .core-btn{animation:pulse .8s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 30px rgba(55,220,255,.35), inset 0 0 26px rgba(255,255,255,.45)}
+    50%{box-shadow:0 0 64px rgba(55,220,255,.75), inset 0 0 34px rgba(255,255,255,.65)}
+  }
+  .heard{
+    min-height:52px;margin-top:12px;color:var(--ink-dim);font-size:16px;font-weight:600;
+  }
+  .heard .interim{color:var(--core)}
+  .heard .placeholder{opacity:.75}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+  .btn{
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+    border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;letter-spacing:.03em;
+  }
+  .btn:hover{border-color:var(--core)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .btn.primary{background:var(--core);border-color:var(--core);color:#032630}
+  @media (prefers-color-scheme: light){.btn.primary{color:#fff}}
+  .btn[aria-pressed="true"]{background:var(--core);color:#032630;border-color:var(--core)}
+  @media (prefers-color-scheme: light){.btn[aria-pressed="true"]{color:#fff}}
+  .btn.danger-on{background:var(--danger);border-color:var(--danger);color:#fff}
+
+  .timer-chip{
+    display:none;margin-top:14px;border:1px solid var(--gold);color:var(--gold-ink);
+    border-radius:10px;padding:8px 14px;font-family:"Orbitron",monospace;font-weight:700;letter-spacing:.08em;
+  }
+  .timer-chip.on{display:inline-block}
+
+  /* ---------- settings ---------- */
+  .settings{margin-top:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px}
+  .field select,.field input[type="text"]{
+    width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);font-size:16px;min-height:44px;
+  }
+  .slider-row{display:flex;align-items:center;gap:12px}
+  .slider-row input[type="range"]{flex:1;min-height:36px}
+  .slider-val{font-family:"Orbitron",monospace;font-weight:700;color:var(--core);min-width:44px;text-align:right}
+  .check-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
+  .check-row input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--core)}
+  .check-row span{font-weight:600}
+  .check-row small{display:block;color:var(--ink-dim);font-weight:500}
+
+  /* ---------- conversation ---------- */
+  .convo-card{display:flex;flex-direction:column;min-height:560px}
+  .log{
+    flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;
+    padding:4px 2px 10px;max-height:62vh;min-height:300px;
+  }
+  .msg{max-width:86%;padding:12px 16px;border-radius:14px;font-size:17px;font-weight:500;overflow-wrap:break-word}
+  .msg .who{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:4px;font-family:"Orbitron",monospace}
+  .msg.jarvis{align-self:flex-start;background:var(--jarvis-bubble);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg.user{align-self:flex-end;background:var(--user-bubble);color:var(--user-ink);border-bottom-right-radius:4px}
+  .msg.system{align-self:center;background:transparent;border:1px dashed var(--line);color:var(--ink-dim);font-size:14px;text-align:center;max-width:95%}
+  .input-row{display:flex;gap:10px;margin-top:12px;border-top:1px solid var(--line);padding-top:14px}
+  .input-row input{
+    flex:1;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);font-size:16px;min-height:48px;min-width:0;
+  }
+  .input-row input:focus{outline:2px solid var(--core);outline-offset:1px}
+  .send-btn{min-width:52px;justify-content:center}
+
+  /* ---------- side panels ---------- */
+  .below{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media (max-width:900px){.below{grid-template-columns:1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;
+    padding:9px 14px;font-weight:600;font-size:15px;cursor:pointer;min-height:40px;
+  }
+  .chip:hover{border-color:var(--core);color:var(--core)}
+  .chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .cmd-list{margin:0;padding-left:18px;color:var(--ink)}
+  .cmd-list li{margin-bottom:7px;font-weight:500}
+  .cmd-list b{color:var(--core)}
+  .notes-list{margin:0;padding-left:18px}
+  .notes-list li{margin-bottom:6px;font-weight:600}
+  .empty-note{color:var(--ink-dim);font-weight:500}
+  .mac-steps{margin:0;padding-left:20px}
+  .mac-steps li{margin-bottom:8px;font-weight:500}
+  .compat{
+    display:none;margin-top:14px;border:1px solid var(--gold);border-radius:10px;
+    padding:10px 14px;font-weight:600;color:var(--gold-ink);
+  }
+  .compat.on{display:block}
+  footer{margin-top:22px;text-align:center;color:var(--ink-dim);font-size:14px;font-weight:500}
+  @media (prefers-reduced-motion: reduce){
+    .ring-outer,.ring-mid,.ring-ticks{animation:none}
+    body.is-listening .core-btn,body.is-speaking .core-btn{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">J.A.R.V.I.S.</div>
+        <div class="brand-sub">Just A Rather Very Intelligent System</div>
+      </div>
+    </div>
+    <div class="top-stats">
+      <span class="device-pill" id="devicePill">Device <b id="deviceName">Detecting…</b></span>
+      <span class="net-pill" id="netPill"><span class="cdot"></span><span id="netText">Online</span></span>
+      <span class="stat">Local time <b id="clock">--:--:--</b></span>
+      <span class="stat" id="batteryStat" hidden>Battery <b id="battery">—</b></span>
+      <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Standby</span></span>
+    </div>
+  </div>
+
+  <div class="offline-banner" id="offlineBanner" role="status">
+    <b>📴 Offline mode — Jarvis is still with you.</b> His local brain keeps working with no connection: time &amp; date, calculations, timers, notes, jokes, coin flips and dice — and he still talks back using your device's built-in voices. Type a command below, or on iPhone tap the text box and use the <b>keyboard 🎤 dictation</b> button to speak it.
+    <div style="margin-top:6px;font-weight:500;color:var(--ink-dim)">Needs internet: live weather, Google search, opening websites — and mic listening in Chrome, which sends your audio to Google's speech service. Those will politely wait until you're back online.</div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: reactor + controls -->
+    <section class="card reactor-zone" aria-label="Voice control">
+      <h2 style="align-self:flex-start">Arc Reactor · Voice Core</h2>
+      <div class="reactor">
+        <canvas id="waveCanvas" width="560" height="560" aria-hidden="true"></canvas>
+        <div class="ring ring-outer" aria-hidden="true"></div>
+        <div class="ring ring-mid" aria-hidden="true"></div>
+        <div class="ring ring-ticks" aria-hidden="true"></div>
+        <button class="core-btn" id="coreBtn" aria-label="Tap to talk to Jarvis">
+          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+          <span class="core-label" id="coreLabel">Tap to talk</span>
+        </button>
+      </div>
+
+      <div class="heard" id="heard" aria-live="polite"><span class="placeholder">Tap the core and speak — or type below. Works offline too: try “what time is it?” or “calculate 24 × 7”.</span></div>
+
+      <div class="controls">
+        <button class="btn primary" id="talkBtn">🎙 Talk</button>
+        <button class="btn" id="muteBtn" aria-pressed="false">🔊 Voice on</button>
+        <button class="btn" id="wakeBtn" aria-pressed="false">👂 Wake word: off</button>
+        <button class="btn" id="stopBtn">⏹ Stop speaking</button>
+      </div>
+
+      <div class="timer-chip" id="timerChip" role="status">⏱ Timer — 00:00</div>
+      <div class="compat" id="compatNote"></div>
+
+      <div class="settings" style="width:100%;text-align:left">
+        <h2>Voice &amp; Speech</h2>
+        <div class="field">
+          <label for="voiceSelect">Jarvis voice</label>
+          <select id="voiceSelect"></select>
+        </div>
+        <div class="field">
+          <label for="rateRange">Speaking speed</label>
+          <div class="slider-row">
+            <input type="range" id="rateRange" min="0.7" max="1.4" step="0.05" value="0.98" />
+            <span class="slider-val" id="rateVal">0.98×</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pitchRange">Pitch</label>
+          <div class="slider-row">
+            <input type="range" id="pitchRange" min="0.6" max="1.3" step="0.05" value="0.9" />
+            <span class="slider-val" id="pitchVal">0.90</span>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="greetToggle" checked />
+          <span>Greet me on open<small>Jarvis says hello out loud the first time you tap the core.</small></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- RIGHT: conversation -->
+    <section class="card convo-card" aria-label="Conversation">
+      <h2>Conversation</h2>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="input-row" id="textForm">
+        <input type="text" id="textInput" placeholder="Type — or tap 🎤 on your keyboard to dictate — e.g. “calculate 24 × 7”" autocomplete="off" aria-label="Type a command for Jarvis" />
+        <button class="btn primary send-btn" type="submit" aria-label="Send command">➤</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="below">
+    <section class="card" aria-label="Quick commands">
+      <h2>Quick Commands — tap one</h2>
+      <div class="chips" id="chips"></div>
+      <h2 style="margin-top:22px">Your notes (this session)</h2>
+      <ul class="notes-list" id="notesList"><li class="empty-note">Nothing yet. Say “Jarvis, note buy milk” and it lands here.</li></ul>
+    </section>
+
+    <section class="card" aria-label="Using Jarvis on Mac and iPhone">
+      <h2>Works on both — Mac &amp; iPhone</h2>
+      <p style="margin:0 0 14px;font-weight:500;color:var(--ink-dim)">Same Jarvis, same page. It adapts to whichever device opens it — tap-to-talk works everywhere, and each device has one small quirk to know (below).</p>
+      <div class="device-grid">
+        <div class="device-box">
+          <h3>💻 On Mac</h3>
+          <ol>
+            <li>Open in <b>Chrome</b> for the most reliable listening. Safari works too.</li>
+            <li>Click the core and <b>Allow</b> the microphone.</li>
+            <li>Talk, or turn on <b>Wake word</b> and say <b>“Hey Jarvis…”</b> hands-free.</li>
+            <li>Full-screen with <b>⌃⌘F</b> for the full workshop feel.</li>
+          </ol>
+        </div>
+        <div class="device-box">
+          <h3>📱 On iPhone</h3>
+          <ol>
+            <li>Open in <b>Safari</b> (Chrome on iPhone uses the same engine underneath — Safari is best here).</li>
+            <li><b>Tap the core first</b>, then Allow the mic — iPhone only starts voice after a tap, so tap-to-talk is the way, not always-on listening.</li>
+            <li>Speak one command at a time, tap again for the next. Wake word is limited on iPhone — iOS pauses listening when the screen locks or you switch apps.</li>
+            <li>Keep the volume up and unmute (silent switch off) so you hear him reply. Tip: Share → <b>Add to Home Screen</b> for an app-like icon.</li>
+          </ol>
+        </div>
+      </div>
+      <h2 style="margin-top:20px">Offline — what works, what waits</h2>
+      <p style="margin:0 0 10px;font-weight:500;color:var(--ink-dim)">After the first load, this page asks your browser to cache itself (and on iPhone, Add to Home Screen keeps it close). The whole brain below lives inside the page — no server — so it runs in Aeroplane Mode too. His voice replies use the voices built into macOS / iOS, which also work offline; in the Voice panel, voices labelled <b>“device voice”</b> are the offline-safe ones.</p>
+      <div class="offline-cols">
+        <div class="device-box"><h3>✓ Works offline</h3><ul><li>Time, date, clock</li><li>Calculations</li><li>Timers</li><li>Notes (this session), jokes</li><li>Coin flip, dice, random numbers</li><li>Talking back — built-in system voices</li><li>Typing, quick-command chips &amp; iPhone keyboard dictation 🎤</li></ul></div>
+        <div class="device-box"><h3>✕ Needs internet</h3><ul><li>Live weather (Open-Meteo)</li><li>Google search &amp; opening websites</li><li>Mic listening in Chrome — audio goes to Google's speech service</li><li>Downloading the display fonts on first ever load (falls back gracefully)</li></ul></div>
+      </div>
+      <h2 style="margin-top:20px">Things Jarvis understands</h2>
+      <ul class="cmd-list">
+        <li><b>“What time is it?”</b> / <b>“What’s the date?”</b></li>
+        <li><b>“Open YouTube / Google / Gmail / X”</b></li>
+        <li><b>“Search for …”</b> — opens a Google search</li>
+        <li><b>“Calculate 128 ÷ 4”</b> — real maths, spoken back</li>
+        <li><b>“Weather in Lagos”</b> — live forecast</li>
+        <li><b>“Set a timer for 5 minutes”</b></li>
+        <li><b>“Note …”</b> / <b>“Flip a coin”</b> / <b>“Roll a dice”</b></li>
+        <li><b>“Tell me a joke”</b> / <b>“Who are you?”</b> / <b>“Help”</b></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>At your service, Alucard — on Mac, on iPhone, and offline. His brain runs entirely in this page; only weather, search, opening sites, and Chrome's mic listening ever touch the internet.</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var logEl=$("log"), heardEl=$("heard"), statusPill=$("statusPill"), statusText=$("statusText"),
+      coreBtn=$("coreBtn"), coreLabel=$("coreLabel"), talkBtn=$("talkBtn"), muteBtn=$("muteBtn"),
+      wakeBtn=$("wakeBtn"), stopBtn=$("stopBtn"), textForm=$("textForm"), textInput=$("textInput"),
+      voiceSelect=$("voiceSelect"), rateRange=$("rateRange"), pitchRange=$("pitchRange"),
+      rateVal=$("rateVal"), pitchVal=$("pitchVal"), timerChip=$("timerChip"),
+      notesList=$("notesList"), compatNote=$("compatNote"), chipsEl=$("chips");
+
+  /* ---------------- platform detection ---------------- */
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isIPhone = /iPhone|iPod/i.test(ua);
+  var isMac = !isIOS && /Macintosh|Mac OS X/i.test(ua);
+  var isSafari = /Safari/i.test(ua) && !/Chrome|CriOS|FxiOS|Edg/i.test(ua);
+  var isChromeIOS = /CriOS/i.test(ua);
+  var platform = { isIOS:isIOS, isIPhone:isIPhone, isMac:isMac, isSafari:isSafari };
+  $("deviceName").textContent = isIPhone ? "iPhone" : isIOS ? "iPad" : isMac ? "Mac" : /Android/i.test(ua) ? "Android" : "This device";
+
+  var state = {
+    listening:false, wakeMode:false, muted:false, speaking:false, online: navigator.onLine !== false,
+    greeted:false, notes:[], timerId:null, timerEnd:0, recognition:null,
+    restartTimer:null, audioCtx:null, analyser:null, micStream:null, level:0
+  };
+  function isOnline(){ return state.online; }
+
+  /* ---------------- online / offline ---------------- */
+  function updateNetUI(announce){
+    var pill = $("netPill"), banner = $("offlineBanner");
+    pill.classList.toggle("offline", !state.online);
+    $("netText").textContent = state.online ? "Online" : "Offline mode";
+    banner.classList.toggle("on", !state.online);
+    document.body.classList.toggle("is-offline", !state.online);
+    if(announce){
+      addMsg("system", state.online ? "Back online — weather, search and websites are available again." : "You're offline. Local commands still work — type below, or use your keyboard's 🎤 dictation on iPhone.");
+      if(!state.online) setHeard("📴 Offline. Type a command below — or tap the box and use keyboard 🎤 dictation.");
+    }
+  }
+  window.addEventListener("online", function(){ state.online = true; updateNetUI(true); loadVoices(); });
+  window.addEventListener("offline", function(){ state.online = false; updateNetUI(true); if(state.listening) stopListening(); });
+  function offlineReply(what){
+    respond("We're offline just now, sir, so " + what + " will have to wait for a connection. Meanwhile I can still do maths, timers, notes, jokes and the time — just type, or dictate with your keyboard's microphone key.");
+  }
+
+  /* ---------------- offline caching (GitHub Pages fix) ---------------- */
+  /* A service worker must be a real same-origin file: browsers reject
+     data: URL registration, and the old warm-up only cached data: URLs,
+     never the page itself — so Aeroplane Mode reload could not work.
+     This build registers ./sw.js (upload it beside index.html at the
+     repo root). sw.js caches ./ and ./index.html on install and serves
+     them when offline. Everything degrades gracefully if registration
+     is refused. */
+  (function cacheForOffline(){
+    try{
+      if("serviceWorker" in navigator){
+        navigator.serviceWorker.register("sw.js").catch(function(){ /* offline cache unavailable — page still works online */ });
+      }
+    }catch(e){}
+  })();
+
+  /* ---------------- status + log ---------------- */
+  function setStatus(mode, label){
+    statusPill.className = "status-pill" + (mode ? " " + mode : "");
+    statusText.textContent = label;
+    document.body.classList.toggle("is-listening", mode==="listening");
+    document.body.classList.toggle("is-speaking", mode==="speaking");
+  }
+  function addMsg(who, text){
+    var div=document.createElement("div");
+    div.className="msg "+who;
+    var label=document.createElement("span"); label.className="who";
+    label.textContent = who==="jarvis" ? "J.A.R.V.I.S." : who==="user" ? "You" : "System";
+    var body=document.createElement("span"); body.textContent=text;
+    div.appendChild(label); div.appendChild(body);
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function setHeard(html, isHTML){
+    heardEl.innerHTML = isHTML ? html : "";
+    if(!isHTML) heardEl.textContent = html;
+  }
+
+  /* ---------------- speech synthesis ---------------- */
+  var voices=[];
+  function loadVoices(){
+    voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    voiceSelect.innerHTML="";
+    if(!voices.length){
+      var o=document.createElement("option"); o.textContent="Default system voice"; voiceSelect.appendChild(o); return;
+    }
+    voices.forEach(function(v,i){
+      var o=document.createElement("option"); o.value=i;
+      o.textContent=v.name+" ("+v.lang+")"+(v.localService ? " · device voice ✓ offline" : " · online voice"); voiceSelect.appendChild(o);
+    });
+    /* Prefer device (localService) voices — they speak with no internet.
+       Online Google voices win only while we're online. */
+    var localGB = function(v){ return v.localService && /^en[-_]GB/i.test(v.lang); };
+    var pick = -1;
+    if(isOnline()) pick = voices.findIndex(function(v){ return /google uk english male/i.test(v.name); });
+    if(pick<0) pick = voices.findIndex(function(v){ return /daniel/i.test(v.name) && /^en[-_]GB/i.test(v.lang); });
+    if(pick<0) pick = voices.findIndex(localGB);
+    if(pick<0) pick = voices.findIndex(function(v){ return /^en[-_]GB/i.test(v.lang) && /male|daniel|arthur|brian/i.test(v.name); });
+    if(pick<0) pick = voices.findIndex(function(v){ return /^en[-_]GB/i.test(v.lang); });
+    if(pick<0) pick = voices.findIndex(function(v){ return v.localService && /^en/i.test(v.lang); });
+    if(pick<0) pick = voices.findIndex(function(v){ return /^en/i.test(v.lang); });
+    if(pick>=0) voiceSelect.value = pick;
+  }
+  if("speechSynthesis" in window){
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speak(text, done){
+    addMsg("jarvis", text);
+    if(state.muted || !("speechSynthesis" in window)){ if(done) done(); return; }
+    try{ speechSynthesis.cancel(); }catch(e){}
+    /* iOS quirk: speech sometimes starts paused — nudge it awake. */
+    try{ speechSynthesis.resume(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    var v = voices[parseInt(voiceSelect.value,10)];
+    /* Offline: a network voice would stay silent — swap to a device voice. */
+    if(!isOnline() && v && !v.localService){
+      var lv = voices.find(function(x){ return x.localService && /^en/i.test(x.lang); }) || voices.find(function(x){ return x.localService; });
+      if(lv) v = lv;
+    }
+    if(v) u.voice=v;
+    u.lang = v ? v.lang : "en-GB";
+    u.rate = parseFloat(rateRange.value);
+    u.pitch = parseFloat(pitchRange.value);
+    state.speaking = true;
+    setStatus("speaking","Speaking");
+    u.onend = u.onerror = function(){
+      state.speaking=false;
+      if(!state.listening) setStatus("","Standby");
+      if(done) done();
+    };
+    speechSynthesis.speak(u);
+  }
+  function respond(text, done){ speak(text, done); }
+
+  /* ---------------- clock & battery ---------------- */
+  function tickClock(){
+    var d=new Date();
+    $("clock").textContent = d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  }
+  tickClock(); setInterval(tickClock,1000);
+  if(navigator.getBattery){
+    navigator.getBattery().then(function(b){
+      function upd(){ $("battery").textContent = Math.round(b.level*100)+"%"+(b.charging?" ⚡":""); $("batteryStat").hidden=false; }
+      upd(); b.addEventListener("levelchange",upd); b.addEventListener("chargingchange",upd);
+    }).catch(function(){});
+  }
+
+  /* ---------------- waveform ring ---------------- */
+  var canvas=$("waveCanvas"), ctx=canvas.getContext("2d");
+  var speakPhase=0;
+  function drawWave(){
+    var W=canvas.width, H=canvas.height, cx=W/2, cy=H/2;
+    ctx.clearRect(0,0,W,H);
+    var baseR=118, bars=64;
+    var lvl = state.level;
+    if(state.speaking){ speakPhase+=0.25; lvl = 0.35 + Math.abs(Math.sin(speakPhase))*0.5; }
+    else if(!state.listening){ lvl = lvl*0.92; }
+    var coreColor = getComputedStyle(document.documentElement).getPropertyValue("--core").trim() || "#37dcff";
+    ctx.strokeStyle = coreColor; ctx.lineCap="round";
+    for(var i=0;i<bars;i++){
+      var a=(i/bars)*Math.PI*2;
+      var wobble = state.listening||state.speaking ? (Math.sin(a*3+performance.now()/280)*0.5+0.5) : 0.25;
+      var len = 6 + lvl*46*wobble + (state.listening? Math.random()*8*lvl : 0);
+      ctx.lineWidth = 4;
+      ctx.globalAlpha = 0.35 + lvl*0.6;
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(a)*baseR, cy+Math.sin(a)*baseR);
+      ctx.lineTo(cx+Math.cos(a)*(baseR+len), cy+Math.sin(a)*(baseR+len));
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(drawWave);
+  }
+  requestAnimationFrame(drawWave);
+
+  function startAnalyser(){
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      state.micStream=stream;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      state.audioCtx = new AC();
+      if(state.audioCtx.resume) state.audioCtx.resume();
+      var src = state.audioCtx.createMediaStreamSource(stream);
+      state.analyser = state.audioCtx.createAnalyser();
+      state.analyser.fftSize = 256;
+      src.connect(state.analyser);
+      var data=new Uint8Array(state.analyser.frequencyBinCount);
+      (function poll(){
+        if(!state.analyser) return;
+        state.analyser.getByteFrequencyData(data);
+        var sum=0; for(var i=0;i<data.length;i++) sum+=data[i];
+        state.level = Math.min(1,(sum/data.length)/110);
+        if(state.listening) requestAnimationFrame(poll);
+        else state.level=0;
+      })();
+    }).catch(function(){ /* mic level is decorative; recognition has its own permission */ });
+  }
+  function stopAnalyser(){
+    if(state.micStream){ state.micStream.getTracks().forEach(function(t){ t.stop(); }); state.micStream=null; }
+    if(state.audioCtx){ state.audioCtx.close().catch(function(){}); state.audioCtx=null; }
+    state.analyser=null; state.level=0;
+  }
+
+  /* ---------------- maths parser (no eval) ---------------- */
+  function calcExpr(input){
+    var s = input.toLowerCase()
+      .replace(/×/g,"*").replace(/÷/g,"/").replace(/,/g,"")
+      .replace(/\btimes\b|\bx\b/g,"*").replace(/\bdivided by\b/g,"/")
+      .replace(/\bplus\b/g,"+").replace(/\bminus\b/g,"-")
+      .replace(/\bmodulo\b|\bmod\b/g,"%")
+      .replace(/\bsquared\b/g,"^2").replace(/\bcubed\b/g,"^3")
+      .replace(/\bto the power of\b/g,"^")
+      .replace(/[^0-9+\-*/%.()^ ]/g,"").replace(/\s+/g,"");
+    if(!s || !/[0-9]/.test(s)) return null;
+    var pos=0;
+    function peek(){ return s[pos]; }
+    function eat(c){ if(s[pos]===c){ pos++; return true; } return false; }
+    function parseExpr(){
+      var v=parseTerm();
+      while(true){ if(eat("+")) v+=parseTerm(); else if(eat("-")) v-=parseTerm(); else return v; }
+    }
+    function parseTerm(){
+      var v=parseFactor();
+      while(true){ if(eat("*")) v*=parseFactor(); else if(eat("/")) v/=parseFactor(); else if(eat("%")) v%=parseFactor(); else return v; }
+    }
+    function parseFactor(){
+      var v=parseUnary();
+      while(eat("^")) v=Math.pow(v,parseUnary());
+      return v;
+    }
+    function parseUnary(){
+      if(eat("-")) return -parseUnary();
+      if(eat("+")) return parseUnary();
+      return parseAtom();
+    }
+    function parseAtom(){
+      if(eat("(")){ var v=parseExpr(); eat(")"); return v; }
+      var m=/^[0-9]*\.?[0-9]+/.exec(s.slice(pos));
+      if(!m) throw new Error("bad");
+      pos+=m[0].length; return parseFloat(m[0]);
+    }
+    try{
+      var out=parseExpr();
+      while(s[pos]===" ") pos++;
+      if(pos<s.length) return null;
+      if(!isFinite(out) || isNaN(out)) return null;
+      return Math.round(out*1e10)/1e10;
+    }catch(e){ return null; }
+  }
+
+  /* ---------------- weather (Open-Meteo, no key) ---------------- */
+  var WMO={0:"clear skies",1:"mostly clear skies",2:"partly cloudy skies",3:"overcast skies",45:"fog",48:"fog",51:"light drizzle",53:"drizzle",55:"drizzle",61:"light rain",63:"rain",65:"heavy rain",71:"light snow",73:"snow",75:"heavy snow",80:"light showers",81:"showers",82:"heavy showers",95:"thunderstorms"};
+  function fetchWeather(city, cb){
+    if(!isOnline()){ cb("__OFFLINE__"); return; }
+    var places={"lagos":[6.5244,3.3792,"Lagos"],"abuja":[9.0765,7.3986,"Abuja"],"london":[51.5074,-0.1278,"London"],"new york":[40.7128,-74.006,"New York"],"paris":[48.8566,2.3522,"Paris"],"dubai":[25.2048,55.2708,"Dubai"],"accra":[5.6037,-0.187,"Accra"]};
+    var key=(city||"lagos").toLowerCase();
+    var p=places[key];
+    function go(lat,lon,name){
+      fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto")
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          var c=j.current||{};
+          cb("Right now in "+name+" it's "+Math.round(c.temperature_2m)+" degrees with "+(WMO[c.weather_code]||"unsettled weather")+", and wind at "+Math.round(c.wind_speed_10m)+" kilometres per hour.");
+        })
+        .catch(function(){ cb("I'm afraid I couldn't reach the weather service just now, sir. Do try again in a moment."); });
+    }
+    if(p){ go(p[0],p[1],p[2]); return; }
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en")
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var r0=j.results&&j.results[0];
+        if(!r0){ cb("I couldn't find a place called "+city+", sir."); return; }
+        go(r0.latitude, r0.longitude, r0.name);
+      })
+      .catch(function(){ cb("I'm afraid I couldn't look up "+city+" just now, sir."); });
+  }
+
+  /* ---------------- brain ---------------- */
+  var jokes=[
+    "Why don't scientists trust atoms? Because they make up everything.",
+    "I told my computer I needed a break, and now it won't stop sending me KitKat adverts.",
+    "Why did the scarecrow win an award? Because he was outstanding in his field.",
+    "What do you call a fish without eyes? A fsh.",
+    "Why don't skeletons fight each other? They don't have the guts.",
+    "I'm reading a book about anti-gravity. It's impossible to put down.",
+    "What did the ocean say to the beach? Nothing — it just waved.",
+    "Why did the maths book look so sad? Because it had too many problems."
+  ];
+  var sites={
+    "youtube":"https://www.youtube.com","google":"https://www.google.com",
+    "gmail":"https://mail.google.com","github":"https://github.com",
+    "x":"https://x.com","twitter":"https://x.com","instagram":"https://www.instagram.com",
+    "tiktok":"https://www.tiktok.com","facebook":"https://www.facebook.com",
+    "whatsapp":"https://web.whatsapp.com","netflix":"https://www.netflix.com",
+    "spotify":"https://open.spotify.com","amazon":"https://www.amazon.com",
+    "bbc":"https://www.bbc.com","news":"https://www.bbc.com/news"
+  };
+
+  function renderNotes(){
+    notesList.innerHTML="";
+    if(!state.notes.length){
+      var li=document.createElement("li"); li.className="empty-note";
+      li.textContent="Nothing yet. Say “Jarvis, note buy milk” and it lands here.";
+      notesList.appendChild(li); return;
+    }
+    state.notes.forEach(function(n){
+      var li=document.createElement("li"); li.textContent=n; notesList.appendChild(li);
+    });
+  }
+
+  function startTimer(seconds, label){
+    if(state.timerId) clearInterval(state.timerId);
+    state.timerEnd = Date.now()+seconds*1000;
+    timerChip.classList.add("on");
+    function upd(){
+      var left=Math.max(0, Math.round((state.timerEnd-Date.now())/1000));
+      var m=Math.floor(left/60), s=left%60;
+      timerChip.textContent="⏱ "+(label||"Timer")+" — "+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+      if(left<=0){
+        clearInterval(state.timerId); state.timerId=null; timerChip.classList.remove("on");
+        respond("Your timer is complete, sir. " + (label? label+" — done." : ""));
+      }
+    }
+    upd(); state.timerId=setInterval(upd,500);
+  }
+
+  function processCommand(raw){
+    var text = raw.trim();
+    var t = " "+text.toLowerCase().replace(/[?!.,]+$/,"")+" ";
+    addMsg("user", text);
+
+    if(/\b(stop|quiet|silence|shut up|be quiet)\b/.test(t)){
+      try{ speechSynthesis.cancel(); }catch(e){}
+      state.speaking=false;
+      respond("Very well, sir."); return;
+    }
+    if(/\b(wake|always listening)\b/.test(t) && /\boff\b/.test(t)){ setWake(false); respond("Wake word mode off, sir."); return; }
+    if(/\b(offline|online|internet|connection)\b/.test(t) && /\b(are we|am i|status|working|mode|what works)\b/.test(t) || / offline/.test(t) && /\?$/.test(text)){
+      respond(isOnline() ? "We're online, sir — everything is available, including weather and search." : "We're offline, sir. Still working: time and date, calculations, timers, notes, jokes, coin flips and dice — spoken back with your device's built-in voices. Weather, Google search, opening websites and Chrome's mic listening need the internet. Type below, or dictate with your keyboard's microphone key."); return;
+    }
+    if(/\b(help|what can you do|commands)\b/.test(t)){
+      respond(isOnline()
+        ? "Certainly, sir. I can tell the time and date, open websites, search Google, do calculations, check the weather, set timers, take notes, flip a coin, roll a dice, and tell jokes. Tap any quick command below, or simply ask."
+        : "Offline repertoire, sir: time and date, calculations, timers, notes, jokes, coin flips and dice — all answered out loud with your device's built-in voices. Weather, search and websites return when you do. Type below, or use keyboard dictation."); return;
+    }
+    var noteM = text.match(/^(?:jarvis[, ]*)?(?:note|remember|remind me to)\s+(.+)$/i) || t.match(/ note (?:that )?(.+)$/);
+    if(noteM){
+      var note = noteM[1].trim();
+      if(note){ state.notes.push(note); renderNotes(); respond("Noted, sir: "+note+"."); return; }
+    }
+    var timerM = t.match(/timer for (\d+(?:\.\d+)?)\s*(second|minute|hour)/) || t.match(/set (?:a )?timer (?:for )?(\d+(?:\.\d+)?)\s*(second|minute|hour)?/);
+    if(timerM || /\btimer\b/.test(t) && /\b(set|start)\b/.test(t)){
+      if(timerM){
+        var n=parseFloat(timerM[1]), unit=timerM[2]||"minute";
+        var secs = unit.indexOf("hour")===0 ? n*3600 : unit.indexOf("second")===0 ? n : n*60;
+        startTimer(secs);
+        respond("Timer set for "+timerM[1]+" "+unit+(n===1?"":"s")+", sir. I'll let you know when it's done.");
+      } else respond("For how long, sir? Try: set a timer for five minutes — as digits, like 5 minutes.");
+      return;
+    }
+    if(/\b(cancel|stop) (the )?timer\b/.test(t)){
+      if(state.timerId){ clearInterval(state.timerId); state.timerId=null; timerChip.classList.remove("on"); respond("Timer cancelled, sir."); }
+      else respond("There's no timer running, sir.");
+      return;
+    }
+    var calcM = text.match(/(?:calculate|what(?:'s| is)|compute|solve)\s+(.+)$/i);
+    var bareMath = /^[\d\s+\-*/().×÷]+$/.test(text) && /[+\-*/×÷]/.test(text);
+    if(calcM || bareMath){
+      var expr = calcM ? calcM[1] : text;
+      var ans = calcExpr(expr);
+      if(ans!==null) respond("That comes to "+ans+", sir.");
+      else respond("Hmm, I couldn't work that one out, sir. Try something like: calculate 24 times 7.");
+      return;
+    }
+    var openM = t.match(/ open ([a-z0-9 .]+?)(?: please)? $/) || text.match(/^open\s+(.+)$/i);
+    if(openM){
+      if(!isOnline()){ offlineReply("opening websites"); return; }
+      var name=(openM[1]||"").trim().toLowerCase().replace(/^the /,"");
+      if(sites[name]){ window.open(sites[name],"_blank"); respond("Opening "+name+" for you now, sir."); }
+      else { window.open("https://www.google.com/search?q="+encodeURIComponent(openM[1].trim()),"_blank"); respond("I don't have "+openM[1].trim()+" bookmarked, sir, so I've searched for it instead."); }
+      return;
+    }
+    var searchM = text.match(/(?:search for|search|google|look up)\s+(.+)$/i);
+    if(searchM){
+      if(!isOnline()){ offlineReply("Google search"); return; }
+      window.open("https://www.google.com/search?q="+encodeURIComponent(searchM[1].trim()),"_blank");
+      respond("Searching for "+searchM[1].trim()+", sir."); return;
+    }
+    if(/\bweather\b/.test(t)){
+      if(!isOnline()){ offlineReply("live weather"); return; }
+      var cityM = text.match(/weather(?: in| for)\s+(.+)$/i);
+      setStatus("thinking","Checking weather");
+      fetchWeather(cityM ? cityM[1].trim() : "Lagos", function(msg){
+        if(!state.listening) setStatus("","Standby");
+        if(msg === "__OFFLINE__"){ offlineReply("live weather"); return; }
+        respond(msg);
+      });
+      return;
+    }
+    if(/\b(time|clock)\b/.test(t) && /\bwhat\b|\bcurrent\b|\btell\b/.test(t) || /^ time/.test(t)){
+      var d=new Date();
+      respond("The time is "+d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+", sir."); return;
+    }
+    if(/\b(date|day is it|today's date)\b/.test(t)){
+      respond("Today is "+new Date().toLocaleDateString([], {weekday:"long", day:"numeric", month:"long", year:"numeric"})+", sir."); return;
+    }
+    if(/\bjoke\b/.test(t)){
+      respond(jokes[Math.floor(Math.random()*jokes.length)]); return;
+    }
+    if(/\bflip\b.*\bcoin\b|\bcoin flip\b/.test(t)){
+      respond("Flipping… it's "+(Math.random()<0.5?"heads":"tails")+", sir."); return;
+    }
+    if(/\broll\b.*\b(dice|die)\b/.test(t)){
+      respond("You rolled a "+(1+Math.floor(Math.random()*6))+", sir."); return;
+    }
+    var randM = t.match(/random number between (\d+) and (\d+)/);
+    if(randM){
+      var lo=parseInt(randM[1],10), hi=parseInt(randM[2],10);
+      respond("Your number is "+(lo+Math.floor(Math.random()*(hi-lo+1)))+", sir."); return;
+    }
+    var repM = text.match(/^(?:say|repeat(?: after me)?)\s+(.+)$/i);
+    if(repM){ respond(repM[1].trim()); return; }
+    if(/\b(who are you|your name|what are you)\b/.test(t)){
+      respond("I'm Jarvis — Just A Rather Very Intelligent System — at your service in this browser, sir. Voice, ears, and a healthy respect for the arc reactor."); return;
+    }
+    if(/\bhow are you\b/.test(t)){
+      respond("All systems are running smoothly, sir. Thank you for asking — I trust you're well."); return;
+    }
+    if(/\bthank(s| you)\b/.test(t)){
+      respond("Always a pleasure, sir."); return;
+    }
+    if(/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(t)){
+      var h=new Date().getHours();
+      var g = h<12 ? "Good morning" : h<18 ? "Good afternoon" : "Good evening";
+      respond(g+", Alucard. How may I be of assistance?"); return;
+    }
+    if(/\bbye|goodbye|good night\b/.test(t)){
+      respond("Goodbye for now, sir. I'll be here when you need me."); setWake(false); stopListening(); return;
+    }
+    if(/\b(iron man|tony stark|avengers)\b/.test(t)){
+      respond("Ah, a man of taste, sir. Shall I put on some AC/DC and pretend we're in the workshop?"); return;
+    }
+    respond("I heard you, sir, but I'm not certain how to handle that one yet. Try asking for the time, the weather in Lagos, a calculation — or say “help” and I'll run through my repertoire.");
+  }
+
+  /* ---------------- speech recognition ---------------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    compatNote.classList.add("on");
+    compatNote.textContent = isIOS
+      ? "⚠ This browser can't listen directly — but Jarvis still speaks, and he can still hear you another way: tap the text box below and use the 🎤 dictation button on your iPhone keyboard. In Safari on iPhone, tap-to-talk above may also appear after a reload."
+      : "⚠ This browser doesn't support voice recognition, so Jarvis can't hear you here — but he can still speak, online and off. Try Chrome (Mac) or Safari (iPhone), or type / dictate commands below.";
+    talkBtn.disabled = true; wakeBtn.disabled = true;
+    coreLabel.textContent = "Type below";
+  } else {
+    var rec = new SR();
+    rec.lang = "en-GB";
+    rec.interimResults = true;
+    /* iOS Safari handles one utterance at a time; Mac Chrome can listen continuously. */
+    rec.continuous = !isIOS;
+    state.recognition = rec;
+
+    rec.onresult = function(ev){
+      var interim="", finalText="";
+      for(var i=ev.resultIndex;i<ev.results.length;i++){
+        if(ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+        else interim += ev.results[i][0].transcript;
+      }
+      if(interim) setHeard('🎧 Hearing: <span class="interim"></span>', true), heardEl.querySelector(".interim").textContent = interim;
+      if(finalText){
+        var ft = finalText.trim();
+        setHeard("🎧 Heard: "+ft);
+        if(state.wakeMode){
+          var m = ft.match(/^(?:hey\s+|ok\s+|okay\s+)?jarvis[,:\s]+(.+)$/i);
+          if(m){ processCommand(m[1]); }
+          else if(!/jarvis/i.test(ft)){ /* ignore background speech in wake mode */ }
+          else { processCommand(ft.replace(/.*?jarvis[,:\s]*/i,"") || "hello"); }
+        } else {
+          processCommand(ft.replace(/^(?:hey\s+)?jarvis[,:\s]+/i,""));
+        }
+      }
+    };
+    rec.onstart = function(){ setStatus("listening", state.wakeMode ? "Wake word on" : "Listening"); };
+    rec.onend = function(){
+      if(state.listening && !isIOS){
+        state.restartTimer = setTimeout(function(){
+          if(state.listening){ try{ rec.start(); }catch(e){} }
+        }, 350);
+      } else if(state.listening && isIOS){
+        /* iPhone: one command per tap — don't auto-restart, iOS dislikes it. */
+        state.listening = false;
+        setStatus("","Standby"); coreLabel.textContent="Tap to talk"; talkBtn.textContent="🎙 Talk";
+        setHeard("Tap the core to speak again — or type / dictate below.");
+      } else {
+        setStatus("","Standby"); coreLabel.textContent="Tap to talk"; talkBtn.textContent="🎙 Talk";
+      }
+    };
+    rec.onerror = function(ev){
+      if(ev.error==="network"){
+        state.listening=false;
+        compatNote.classList.add("on");
+        compatNote.textContent = "📴 Listening needs the internet in this browser — Chrome sends your audio to Google's speech service, and there's no connection right now. Jarvis still works offline: type below, or on iPhone tap the box and use keyboard 🎤 dictation.";
+        setStatus("","Standby"); coreLabel.textContent="Tap to talk"; talkBtn.textContent="🎙 Talk";
+        setHeard("📴 Offline listening isn't available in this browser — type or use keyboard 🎤 dictation below.");
+      }
+      if(ev.error==="not-allowed" || ev.error==="service-not-allowed"){
+        state.listening=false;
+        compatNote.classList.add("on");
+        compatNote.textContent = isIOS
+          ? "⚠ Microphone access was blocked. On iPhone: Settings → Safari (or Chrome) → Microphone → Allow — and check Settings → Privacy & Security → Microphone too. Then tap Talk again. Or just type / dictate below."
+          : "⚠ Microphone access was blocked. On Mac: click the 🔒 / tune icon in the address bar → Site settings → Microphone → Allow, then tap Talk again.";
+        setStatus("","Standby"); coreLabel.textContent="Tap to talk"; talkBtn.textContent="🎙 Talk";
+      }
+    };
+  }
+
+  function primeSpeech(){
+    /* iPhone & iOS Safari only unlock spoken replies after a real tap. */
+    try{
+      if("speechSynthesis" in window){ speechSynthesis.resume(); speechSynthesis.getVoices(); }
+      if(state.audioCtx && state.audioCtx.resume) state.audioCtx.resume();
+    }catch(e){}
+  }
+  function startListening(){
+    primeSpeech();
+    if(!isOnline() && !isSafari){
+      /* Chrome's listener is a network service — offline it can only fail. */
+      compatNote.classList.add("on");
+      compatNote.textContent = "📴 You're offline — Chrome's mic listening sends audio to Google, so it can't hear you right now. Type below instead" + (isIOS ? ", or tap the box and use your keyboard's 🎤 dictation." : ".") + " Jarvis will still answer out loud with a device voice.";
+      setHeard("📴 Offline: type below" + (isIOS ? " — or use keyboard 🎤 dictation." : "."));
+      textInput.focus(); return;
+    }
+    if(!state.recognition) { textInput.focus(); return; }
+    if(state.listening) return;
+    state.listening = true;
+    try{ state.recognition.start(); }catch(e){}
+    startAnalyser();
+    coreLabel.textContent = "Listening…";
+    talkBtn.textContent = "⏸ Stop listening";
+    if($("greetToggle").checked && !state.greeted){
+      state.greeted = true;
+      var h=new Date().getHours();
+      var g = h<12 ? "Good morning" : h<18 ? "Good afternoon" : "Good evening";
+      setTimeout(function(){ respond(g+", Alucard. Jarvis online and at your service, sir. How may I help?"); }, 400);
+    } else {
+      setHeard("🎧 Listening… speak now.");
+    }
+  }
+  function stopListening(){
+    state.listening = false;
+    if(state.restartTimer) clearTimeout(state.restartTimer);
+    if(state.recognition){ try{ state.recognition.stop(); }catch(e){} }
+    stopAnalyser();
+    setStatus("","Standby");
+    coreLabel.textContent="Tap to talk"; talkBtn.textContent="🎙 Talk";
+    setHeard("Press the core and speak — or type below.");
+  }
+  function setWake(on){
+    if(on && isIOS){
+      compatNote.classList.add("on");
+      compatNote.textContent = "👂 Heads-up for iPhone: iOS pauses background listening when the screen locks or you switch apps, and listening runs one command at a time here — so tap-to-talk is the reliable mode on iPhone. Wake word works best on Mac in Chrome. Tap-to-talk it is, sir.";
+      setHeard("📱 On iPhone, tap-to-talk works best — tap the core for each command.");
+      return;
+    }
+    state.wakeMode = on;
+    wakeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    wakeBtn.textContent = on ? "👂 Wake word: on" : "👂 Wake word: off";
+    if(on && !state.listening) startListening();
+    if(on) setHeard("👂 Wake word is on. Say “Hey Jarvis…” then your command.");
+  }
+
+  coreBtn.addEventListener("click", function(){ state.listening ? stopListening() : startListening(); });
+  talkBtn.addEventListener("click", function(){ state.listening ? stopListening() : startListening(); });
+  wakeBtn.addEventListener("click", function(){ setWake(!state.wakeMode); });
+  muteBtn.addEventListener("click", function(){
+    state.muted = !state.muted;
+    muteBtn.setAttribute("aria-pressed", state.muted ? "true" : "false");
+    muteBtn.textContent = state.muted ? "🔇 Voice off" : "🔊 Voice on";
+    muteBtn.classList.toggle("danger-on", state.muted);
+    if(state.muted){ try{ speechSynthesis.cancel(); }catch(e){} }
+  });
+  stopBtn.addEventListener("click", function(){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    state.speaking=false; if(!state.listening) setStatus("","Standby");
+  });
+  textForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v=textInput.value.trim();
+    if(!v) return;
+    textInput.value="";
+    processCommand(v);
+  });
+  rateRange.addEventListener("input", function(){ rateVal.textContent = parseFloat(rateRange.value).toFixed(2)+"×"; });
+  pitchRange.addEventListener("input", function(){ pitchVal.textContent = parseFloat(pitchRange.value).toFixed(2); });
+
+  /* ---------------- quick command chips ---------------- */
+  var quick = [
+    "What time is it?","What's the date?","Weather in Lagos","Tell me a joke",
+    "Calculate 128 ÷ 4","Open YouTube","Search for arc reactor",
+    "Set a timer for 2 minutes","Flip a coin","Roll a dice","Who are you?","Help"
+  ];
+  quick.forEach(function(q){
+    var b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.textContent=q;
+    b.addEventListener("click", function(){ processCommand(q); });
+    chipsEl.appendChild(b);
+  });
+
+  updateNetUI(false);
+  addMsg("jarvis", isIOS
+    ? "Systems online. I'm Jarvis on your iPhone — tap the reactor core, allow the microphone, and speak one command at a time. Or tap the text box and dictate with the keyboard 🎤. Offline, my local brain and device voice keep working, sir."
+    : "Systems online. I'm Jarvis — on Mac and iPhone alike. Tap the reactor core, allow the microphone, and talk to me. Or type a command below. Offline, my local brain and device voices keep working, sir.");
+  addMsg("system", isIOS
+    ? "iPhone tip: tap-to-talk is the reliable mode here (iOS pauses wake-word listening in the background). Add to Home Screen for an app-like icon — and try me in Aeroplane Mode."
+    : "Tip: turn on Wake word, then say “Hey Jarvis, what time is it?” — hands-free, just like the films. The same page works on your iPhone too, and offline for local commands.");
+})();
+</script>
+</body>
+</html>
